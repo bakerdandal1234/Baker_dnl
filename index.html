@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verben mit Präpositionen - الأفعال مع حروف الجر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5490;
+            --secondary-color: #2a7fba;
+            --accent-color: #f39c12;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #dee2e6;
+            --hover-bg: #e3f2fd;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .controls {
+            padding: 20px 40px;
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(42, 127, 186, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            font-size: 1.2em;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            background: var(--bg-white);
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .table-container {
+            padding: 40px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.05em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th:first-child {
+            border-top-left-radius: 8px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 8px;
+        }
+
+        .arabic-header {
+            font-family: 'Cairo', sans-serif;
+            text-align: right;
+            font-size: 1.1em;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tbody tr:hover {
+            background: var(--hover-bg);
+            transform: scale(1.01);
+            box-shadow: var(--shadow);
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        td {
+            padding: 16px 15px;
+            vertical-align: top;
+        }
+
+        .verb-cell {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.05em;
+        }
+
+        .case-cell {
+            font-weight: 700;
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .arabic-cell {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .example-cell {
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        footer {
+            background: var(--bg-light);
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid var(--border-color);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .controls {
+                padding: 15px 20px;
+            }
+
+            .table-container {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 12px 10px;
+                font-size: 0.9em;
+            }
+
+            .stats {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .stat-item {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .controls, footer {
+                display: none;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            tbody tr:hover {
+                background: white;
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verben mit Präpositionen</h1>
+            <div class="subtitle">الأفعال الألمانية مع حروف الجر</div>
+            <p style="margin-top: 15px; font-size: 1.1em; opacity: 0.9; letter-spacing: 1px;">Baker_dnl</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Suchen / ابحث... (z.B. denken, يفكر)">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span id="totalCount">110</span> Verben
+                </div>
+                <div class="stat-item">
+                    Sichtbar: <span id="visibleCount">110</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="verbsTable">
+                <thead>
+                    <tr>
+                        <th>Verb + Präposition</th>
+                        <th>Kasus</th>
+                        <th class="arabic-header">الترجمة العربية</th>
+                        <th>Beispiel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="verb-cell">abhängen von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يعتمد على</td>
+                        <td class="example-cell">Ob wir fahren, hängt vom Wetter ab.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">achten auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينتبه إلى</td>
+                        <td class="example-cell">Bitte achte auf den neuen Mantel.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">anfangen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يبدأ بـ</td>
+                        <td class="example-cell">Ich fange mit der Übung an.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">ankommen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتمد على</td>
+                        <td class="example-cell">Es kommt auf den richtigen Preis an.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">antworten auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يجيب على</td>
+                        <td class="example-cell">Bitte antworten Sie heute auf den Brief.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich ärgern über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينزعج من</td>
+                        <td class="example-cell">Wir ärgern uns über den Regen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">aufhören mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتوقف عن</td>
+                        <td class="example-cell">Er hört um 17.00 Uhr mit der Arbeit auf.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">aufpassen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينتبه إلى / يراقب</td>
+                        <td class="example-cell">Ein Babysitter passt auf kleine Kinder auf.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich aufregen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينزعج من</td>
+                        <td class="example-cell">Deutsche regen sich über Unpünktlichkeit auf.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">ausgeben für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينفق على</td>
+                        <td class="example-cell">Manche geben viel Geld für Schuhe aus.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich bedanken bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشكر (شخصاً)</td>
+                        <td class="example-cell">Ich bedanke mich herzlich bei dir.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich bedanken für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يشكر على (شيء)</td>
+                        <td class="example-cell">Martin bedankt sich für das Geschenk.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">beginnen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يبدأ بـ</td>
+                        <td class="example-cell">Wir beginnen pünktlich mit dem Deutschkurs.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich bemühen um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يسعى للحصول على</td>
+                        <td class="example-cell">Karla bemüht sich um eine Arbeit.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">berichten über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يقدم تقريراً عن</td>
+                        <td class="example-cell">Der Reporter berichtet über die Wahlen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich beschäftigen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">ينشغل بـ</td>
+                        <td class="example-cell">Ich beschäftige mich gern mit Pflanzen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich beschweren bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشتكي إلى</td>
+                        <td class="example-cell">Der Gast beschwert sich beim Kellner.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">bestehen aus</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتكون من</td>
+                        <td class="example-cell">Eheringe bestehen aus Gold.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">bestehen auf</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يصر على</td>
+                        <td class="example-cell">Ich bestehe auf sofortiger Bezahlung des Autos.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich beteiligen an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشارك في</td>
+                        <td class="example-cell">Viele Studenten beteiligen sich an den Streiks.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich bewerben bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتقدم بطلب إلى</td>
+                        <td class="example-cell">Er bewirbt sich bei einer Bäckerei.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich bewerben um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتقدم بطلب للحصول على</td>
+                        <td class="example-cell">Sie bewirbt sich um eine Stelle als Sekretärin.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich beziehen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يشير إلى</td>
+                        <td class="example-cell">Meine Frage bezieht sich auf Ihr Angebot.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">bitten um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يطلب</td>
+                        <td class="example-cell">Der Redner bittet um Aufmerksamkeit.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">danken für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يشكر على</td>
+                        <td class="example-cell">Sam dankt für Ritas Hilfe.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">denken an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يفكر في</td>
+                        <td class="example-cell">Maria denkt oft an den Urlaub.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">diskutieren über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يناقش حول</td>
+                        <td class="example-cell">Das Kabinett diskutiert über eine neue Steuer.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">einladen zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يدعو إلى</td>
+                        <td class="example-cell">Ich lade dich zu meinem Geburtstag ein.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich entscheiden für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يقرر / يختار</td>
+                        <td class="example-cell">Kinder entscheiden sich gern für Schokolade.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich entschließen zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يقرر</td>
+                        <td class="example-cell">Karl entschließt sich zu einem Studium.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich entschuldigen bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يعتذر من (شخص)</td>
+                        <td class="example-cell">Tom entschuldigt sich bei ihrem Mann.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich entschuldigen für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتذر عن (شيء)</td>
+                        <td class="example-cell">Ich entschuldige mich für das Verhalten meiner Katze.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich erholen von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتعافى من</td>
+                        <td class="example-cell">Von dem Schock muss ich mich erst erholen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich erinnern an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتذكر</td>
+                        <td class="example-cell">Wir erinnern uns gern an unser erstes Ehejahr.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">erkennen an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتعرف على من خلال</td>
+                        <td class="example-cell">Man erkennt Pinocchio an seiner langen Nase.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich erkundigen nach</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يستفسر عن</td>
+                        <td class="example-cell">Oma erkundigt sich oft nach meinen Plänen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">erschrecken über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يفزع من</td>
+                        <td class="example-cell">Der Koch erschrickt über eine Maus.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">erzählen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يحكي عن</td>
+                        <td class="example-cell">Ein Ostberliner erzählt über sein Leben in der ehemaligen DDR.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">erzählen von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يروي عن</td>
+                        <td class="example-cell">Der Bischoff erzählt von der Reise nach Rom.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">fragen nach</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يسأل عن</td>
+                        <td class="example-cell">Die Journalistin fragt nach den Konsequenzen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich freuen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتطلع إلى</td>
+                        <td class="example-cell">Kinder freuen sich auf die Ferien.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich freuen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يفرح بـ</td>
+                        <td class="example-cell">Jeder freut sich über eine Gehaltserhöhung.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">gehen um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتعلق بـ</td>
+                        <td class="example-cell">Immer geht es um Geld.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">gehören zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">ينتمي إلى</td>
+                        <td class="example-cell">Das Elsass gehört zu Frankreich.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich gewöhnen an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتاد على</td>
+                        <td class="example-cell">Ich kann mich nicht an die Zeitumstellung gewöhnen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">glauben an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يؤمن بـ</td>
+                        <td class="example-cell">Teenager glauben an die große Liebe.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">gratulieren zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يهنئ على</td>
+                        <td class="example-cell">Wir gratulieren dir zum 18. Geburtstag.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">halten für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتبر</td>
+                        <td class="example-cell">Ich halte das für keine gute Idee.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">halten von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يرى / رأيه في</td>
+                        <td class="example-cell">Kinder halten nicht viel von Ordnung.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich handeln um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتعلق الأمر بـ</td>
+                        <td class="example-cell">Bei der Kopie handelt es sich nicht um Originalsoftware.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">handeln von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتحدث عن</td>
+                        <td class="example-cell">Märchen handeln von Gut und Böse.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">helfen bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يساعد في</td>
+                        <td class="example-cell">Kann ich dir beim Tischdecken helfen?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">hindern an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يمنع من</td>
+                        <td class="example-cell">Ein langsamer Fahrer hindert Greta am Überholen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">hoffen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يأمل في</td>
+                        <td class="example-cell">Im März hoffen alle auf warme Frühlingstage.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">hören von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يسمع من</td>
+                        <td class="example-cell">Ich habe seit Sonntag nichts von Piet gehört.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich informieren über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يستعلم عن</td>
+                        <td class="example-cell">Auf der Messe kann man sich über die neue Technologie informieren.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich interessieren für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يهتم بـ</td>
+                        <td class="example-cell">Monika interessiert sich für ein Smartphone.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">klagen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يشتكي من</td>
+                        <td class="example-cell">Tim klagt häufig über Kopfschmerzen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">kämpfen für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يكافح من أجل</td>
+                        <td class="example-cell">Die Gewerkschaft kämpft für höhere Löhne.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">kommen zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يحدث / يصل إلى</td>
+                        <td class="example-cell">In der Besprechung kam es zu einem Streit.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich konzentrieren auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يركز على</td>
+                        <td class="example-cell">Karl konzentriert sich auf seine Hausaufgaben.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich kümmern um</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتني بـ</td>
+                        <td class="example-cell">Im Pflegeheim kümmert man sich um alte Leute.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">lachen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يضحك على</td>
+                        <td class="example-cell">Über einen guten Witz muss man laut lachen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">leiden an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يعاني من</td>
+                        <td class="example-cell">Jeder fünfte Manager leidet an Burn-out.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">leiden unter</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يعاني تحت</td>
+                        <td class="example-cell">Kaffeetrinker leiden unter Schlafproblemen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">nachdenken über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يفكر في</td>
+                        <td class="example-cell">Beamte müssen nicht über ihre Rente nachdenken.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">protestieren gegen</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يحتج ضد</td>
+                        <td class="example-cell">Viele Menschen protestieren gegen Atomkraft.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">rechnen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتوقع / يحسب بـ</td>
+                        <td class="example-cell">Im Januar muss man mit Schnee rechnen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">reden über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتحدث عن</td>
+                        <td class="example-cell">Deine Mutter redet gern über Krankheiten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">reden von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتكلم عن</td>
+                        <td class="example-cell">Großvater redet von den guten alten Zeiten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">riechen nach</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">تفوح منه رائحة</td>
+                        <td class="example-cell">Hier riecht es nach Kuchen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sagen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يقول عن</td>
+                        <td class="example-cell">Brigitte sagt über Dietmar, dass er oft lügt.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sagen zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يقول عن / رأيه في</td>
+                        <td class="example-cell">Was sagst du zu meinem neuen Haarschnitt?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">schicken an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يرسل إلى</td>
+                        <td class="example-cell">Die E-Mail schicke ich dir morgen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">schicken zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يرسل إلى</td>
+                        <td class="example-cell">Der Arzt schickt den Patienten zu einem Spezialisten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">schimpfen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يشتم / يتذمر من</td>
+                        <td class="example-cell">Alle schimpfen über den Regen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">schmecken nach</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">طعمه مثل</td>
+                        <td class="example-cell">Muscheln schmecken nach Meerwasser.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">schreiben an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يكتب إلى</td>
+                        <td class="example-cell">Bitte schreibe noch heute an deine Mutter.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich schützen vor</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يحمي نفسه من</td>
+                        <td class="example-cell">Den Computer muss man vor Hackern schützen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sein für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يكون مع / يؤيد</td>
+                        <td class="example-cell">Ich bin für die Abschaffung der Kinderarbeit.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sein gegen</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يكون ضد</td>
+                        <td class="example-cell">Viele sind gegen Steuererhöhungen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sorgen für</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتني بـ / يهتم بـ</td>
+                        <td class="example-cell">Kinder müssen im Alter für ihre Eltern sorgen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sprechen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتحدث مع</td>
+                        <td class="example-cell">Ich spreche noch einmal mit deinem Vater.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sprechen über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتحدث عن</td>
+                        <td class="example-cell">Lass uns über deine Zukunft sprechen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sterben an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يموت بسبب</td>
+                        <td class="example-cell">Zwei Deutsche sind an der Grippe gestorben.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">streiten mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتشاجر مع</td>
+                        <td class="example-cell">Ich möchte nicht mit dir streiten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">streiten über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتجادل حول</td>
+                        <td class="example-cell">Die USA und Deutschland streiten über eine neue Strategie.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">teilnehmen an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشارك في</td>
+                        <td class="example-cell">Nordkorea nimmt an der Fußball-WM teil.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">telefonieren mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتحدث هاتفياً مع</td>
+                        <td class="example-cell">Hast du schon mit dem Arzt telefoniert?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich treffen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يلتقي مع</td>
+                        <td class="example-cell">Die Kanzlerin trifft sich mit ihrem Pressesprecher.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich treffen zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يلتقون من أجل</td>
+                        <td class="example-cell">Sie treffen sich nur zu einem kurzen Gespräch.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">überreden zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يقنع بـ</td>
+                        <td class="example-cell">Kann ich dich zu einem Glas Wein überreden?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich unterhalten mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يتحدث مع</td>
+                        <td class="example-cell">Der Sänger unterhält sich mit dem Bassisten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich unterhalten über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتحدث عن</td>
+                        <td class="example-cell">Die Designer unterhalten sich über die neuesten Trends.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich verabreden mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يحدد موعداً مع</td>
+                        <td class="example-cell">Heute verabrede ich mich mit einer Freundin.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich verabschieden von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يودّع</td>
+                        <td class="example-cell">Nun wollen wir uns von euch verabschieden.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">vergleichen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يقارن مع</td>
+                        <td class="example-cell">Vergleichen Sie München mit Berlin.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich verlassen auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يعتمد على</td>
+                        <td class="example-cell">Auf mich kann man sich verlassen.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich verlieben in</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يقع في حب</td>
+                        <td class="example-cell">Britta hat sich in das alte Bauernhaus verliebt.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich verstehen mit</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">ينسجم مع</td>
+                        <td class="example-cell">Daniel versteht sich gut mit seinem Chef.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">verstehen von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يفهم في</td>
+                        <td class="example-cell">Verstehst du etwas von Elektrik?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich vorbereiten auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يستعد لـ</td>
+                        <td class="example-cell">Karl bereitet sich auf eine Präsentation vor.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">warnen vor</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يحذر من</td>
+                        <td class="example-cell">Man hatte ihn vor den hohen Kosten gewarnt.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">warten auf</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">ينتظر</td>
+                        <td class="example-cell">Hier wartet man lange auf einen Bus.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich wenden an</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتوجه إلى</td>
+                        <td class="example-cell">Bitte wenden Sie sich an die Buchhaltung.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">werden zu</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يصبح / يتحول إلى</td>
+                        <td class="example-cell">Unter null Grad wird Wasser zu Eis.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">wissen von</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يعرف عن</td>
+                        <td class="example-cell">Ich weiß nichts von neuen Computern für unser Team.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">sich wundern über</td>
+                        <td class="case-cell">+ A</td>
+                        <td class="arabic-cell">يتعجب من</td>
+                        <td class="example-cell">Viele Deutsche wundern sich über die hohen Stromkosten.</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">zuschauen bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشاهد / يراقب</td>
+                        <td class="example-cell">Kann ich dir bei der Reparatur zuschauen?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">zusehen bei</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشاهد / يراقب</td>
+                        <td class="example-cell">Willst du mir beim Kochen zusehen?</td>
+                    </tr>
+                    <tr>
+                        <td class="verb-cell">zweifeln an</td>
+                        <td class="case-cell">+ D</td>
+                        <td class="arabic-cell">يشك في</td>
+                        <td class="example-cell">John zweifelt daran, dass sein Sohn die Wahrheit gesagt hat.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="no-results" id="noResults">
+                <p>❌ Keine Ergebnisse gefunden / لا توجد نتائج</p>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-title">© PONS GmbH - Verben mit Präpositionen</p>
+            <p>Deutsche Verben mit ihren Präpositionen und arabischen Übersetzungen</p>
+            <p>الأفعال الألمانية مع حروف الجر والترجمة العربية</p>
+        </footer>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const tableRows = document.querySelectorAll('#verbsTable tbody tr');
+        const visibleCount = document.getElementById('visibleCount');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let visibleRows = 0;
+
+            tableRows.forEach(row => {
+                // Get the verb text (first column)
+                const verbCell = row.querySelector('.verb-cell');
+                const verbText = verbCell ? verbCell.textContent.toLowerCase() : '';
+                
+                // Check if verb starts with search term
+                if (verbText.startsWith(searchTerm)) {
+                    row.classList.remove('hidden');
+                    visibleRows++;
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+
+            visibleCount.textContent = visibleRows;
+            
+            if (visibleRows === 0) {
+                noResults.classList.add('show');
+            } else {
+                noResults.classList.remove('show');
+            }
+        });
+
+        // Add animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.6s ease-out';
+                }
+            });
+        });
+
+        tableRows.forEach(row => observer.observe(row));
+    </script>
+</body>
+</html>
